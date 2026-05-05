@@ -2,7 +2,7 @@
 
 > **A premium, secure, and lightning-fast Chrome Extension built on Manifest V3 that extracts meaningful content from any webpage and leverages state-of-the-art AI to generate concise, readable summaries.**
 
-MICON was built as a Stage 4A project for the Frontend Wizards track. It is designed to be a fully functional, production-ready extension that prioritizes user security, performance, and a stunning "Sky Blue" glassmorphism aesthetic.
+MICON was built as a Frontend Wizards project. It is designed to be a fully functional, production-ready extension that prioritizes user security, performance, and features a beautiful purple-to-blue gradient glassmorphism aesthetic.
 
 ---
 
@@ -22,13 +22,13 @@ MICON was built as a Stage 4A project for the Frontend Wizards track. It is desi
 Since this is a custom local extension (not hosted on the Chrome Web Store), follow these steps to install it directly into your browser:
 
 1. **Clone or Download the Repository:**
-   Save the project folder (`AI-Page-Summarizer-HNG-Stage-5`) to your local machine.
+   Save the project folder (`AI-Page-Summarizer`) to your local machine.
 2. **Open the Chrome Extensions Page:**
    Open Google Chrome and navigate to `chrome://extensions/` in your address bar.
 3. **Enable Developer Mode:**
    Toggle the "Developer mode" switch located in the top right corner of the page.
 4. **Load the Unpacked Extension:**
-   Click the "Load unpacked" button in the top left corner. Select the `AI-Page-Summarizer-HNG-Stage-5` directory on your machine.
+   Click the "Load unpacked" button in the top left corner. Select the `AI-Page-Summarizer` directory on your machine.
 5. **Pin MICON:**
 Click the puzzle piece icon in the Chrome toolbar and pin the MICON icon for easy access!
 
@@ -53,17 +53,17 @@ You are now ready to summarize! Navigate to any long-form article or blog post, 
 
 MICON strictly adheres to the modern **Manifest V3** standard, utilizing a highly modular Vanilla JavaScript, HTML, and CSS architecture without the bloat of a heavy framework.
 
-### 1. Background Service Worker (`background.js`)
-Acts as the secure orchestrator of the extension. It listens for messages from the popup, manages the local cache via `storage.js`, securely retrieves your API key, and communicates with the AI Provider (`api.js`). Because it runs in an isolated background environment, it acts as a perfect security proxy.
+### 1. Background Service Worker (`src/background/background.js`)
+Acts as the secure orchestrator of the extension. It listens for messages from the popup, manages the local cache via `src/utils/storage.js`, securely retrieves your API key, and communicates with the AI Provider (`src/utils/api.js`). Because it runs in an isolated background environment, it acts as a perfect security proxy.
 
-### 2. Content Script (`content.js`)
+### 2. Content Script (`src/content/content.js`)
 Injected on demand via the Manifest V3 `scripting` API. Rather than vendoring a massive 10,000-line library like Mozilla's Readability.js, MICON uses a custom, lightweight heuristic filtering algorithm. It parses the DOM, identifies `<article>` or `<main>` tags, and falls back to locating the most paragraph-dense `<div>` while actively excluding elements with classes/IDs related to navigation or advertising.
 
-### 3. Provider Agnostic API (`api.js`)
+### 3. Provider Agnostic API (`src/utils/api.js`)
 The `summarizeContent` function acts as a dynamic router. It accepts `(provider, apiKey, content)`, constructs a clean prompt, and routes the network request to either `callGemini` or `callOpenAI`. Both functions enforce strict JSON outputs via system instructions and return a consistent `{ summary, keyInsights, readingTime }` object to the UI.
 
-### 4. Popup UI (`popup.html`, `popup.css`, `popup.js`)
-A fully responsive, modern interface handling user interactions. It dynamically switches between explicitly defined DOM states (`initial`, `loading`, `error`, `result`) ensuring a clean, state-driven UI flow. 
+### 4. Popup UI (`src/popup/popup.html`, `src/popup/popup.css`, `src/popup/popup.js`)
+A fully responsive, modern interface handling user interactions. It dynamically switches between explicitly defined DOM states (`initial-state`, `loading-state`, `error-state`, `result-state`) ensuring a clean, state-driven UI flow with smooth animations and glassmorphism design. 
 
 ---
 

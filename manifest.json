@@ -1,29 +1,31 @@
 {
   "manifest_version": 3,
-  "name": "MICON Summarizer",
+  "name": "MICON: AI Page Summarizer",
   "version": "1.0.0",
-  "description": "AI-powered webpage summarizer. Extract key insights in seconds.",
-  "permissions": ["activeTab", "storage", "scripting"],
-  "host_permissions": ["*://*/*"],
+  "description": "Summarize the current webpage using AI and surface key insights.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": ["http://*/*", "https://*/*", "https://api.openai.com/*", "https://generativelanguage.googleapis.com/*"],
   "background": {
-    "service_worker": "src/background/background.js",
-    "type": "module"
-  },
-  "action": {
-    "default_popup": "src/popup/popup.html",
-    "default_icon": {
-      "16": "assets/icons/icon16.png",
-      "48": "assets/icons/icon48.png",
-      "128": "assets/icons/icon128.png"
-    }
-  },
-  "options_ui": {
-    "page": "src/options/options.html",
-    "open_in_tab": true
+    "service_worker": "src/background/background.js"
   },
   "icons": {
     "16": "assets/icons/icon16.png",
     "48": "assets/icons/icon48.png",
     "128": "assets/icons/icon128.png"
-  }
+  },
+  "action": {
+    "default_icon": {
+      "16": "assets/icons/icon16.png",
+      "48": "assets/icons/icon48.png",
+      "128": "assets/icons/icon128.png"
+    },
+    "default_popup": "src/popup/popup.html",
+    "default_title": "MICON: AI Page Summarizer"
+  },
+  "content_scripts": [
+    {
+      "matches": ["http://*/*", "https://*/*"],
+      "js": ["src/content/content.js"]
+    }
+  ]
 }

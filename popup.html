@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Page Summarizer</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>AI Page Summarizer</h1>
+      <div id="pageTitle" class="page-title">Loading page title...</div>
+    </header>
+
+    <section class="settings">
+      <div class="provider-section">
+        <label>AI Provider</label>
+        <div class="provider-options">
+          <label class="radio-label">
+            <input type="radio" name="provider" value="gemini" id="providerGemini" />
+            Gemini
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="provider" value="openai" id="providerOpenAI" />
+            OpenAI
+          </label>
+        </div>
+      </div>
+
+      <div id="geminiSettings" class="api-settings hidden">
+        <label for="geminiKey">Google Gemini API Key</label>
+        <input id="geminiKey" type="password" placeholder="Paste your Google Gemini API key" aria-label="Google Gemini API key" />
+      </div>
+
+      <div id="openaiSettings" class="api-settings hidden">
+        <label for="openaiKey">OpenAI API Key</label>
+        <input id="openaiKey" type="password" placeholder="Paste your OpenAI API key" aria-label="OpenAI API key" />
+      </div>
+
+      <button id="saveKeyBtn" class="secondary">Save API key</button>
+    </section>
+
+    <div class="controls">
+      <button id="summarizeBtn" class="primary">Summarize Page</button>
+      <button id="clearCacheBtn" class="secondary">Clear cache</button>
+    </div>
+
+    <div id="status" class="status" aria-live="polite"></div>
+
+    <div id="summaryArea" class="summary hidden">
+      <div class="summary-header">
+        <h2>Summary</h2>
+        <button id="copyBtn" class="tiny">Copy</button>
+      </div>
+      <div id="summaryOutput" class="summary-output"></div>
+      <div class="meta-row">
+        <span id="readingTime"></span>
+        <span id="insightsLabel"></span>
+      </div>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
