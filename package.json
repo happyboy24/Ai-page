@@ -1,0 +1,25 @@
+{
+  "name": "micon-ai-page-summarizer",
+  "version": "1.0.0",
+  "description": "A premium, secure, and lightning-fast Chrome Extension that uses AI to summarize webpages",
+  "type": "module",
+  "scripts": {
+    "dev": "echo 'Development mode: Watch for changes and reload extension in chrome://extensions/'",
+    "build": "echo 'No build step required for Manifest V3 extension'",
+    "lint": "eslint src/ --fix",
+    "format": "prettier --write \"**/*.{js,json,html,css,md}\""
+  },
+  "keywords": [
+    "chrome-extension",
+    "ai",
+    "summarizer",
+    "manifest-v3"
+  ],
+  "author": "Frontend Wizards",
+  "license": "MIT",
+  "devDependencies": {
+    "eslint": "^8.56.0",
+    "prettier": "^3.2.5"
+  },
+  "dependencies": {}
+}

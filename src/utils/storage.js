@@ -26,7 +26,8 @@ export async function getCachedSummary(url) {
   return new Promise((resolve) => {
     const key = `summary_${btoa(url).slice(0, 50)}`; // encode url to make a safe key
     chrome.storage.local.get([key], (result) => {
-      resolve(result[key] || null);
+      const cached = result[key] || null;
+      resolve(cached);
     });
   });
 }
@@ -34,7 +35,12 @@ export async function getCachedSummary(url) {
 export async function cacheSummary(url, summaryData) {
   return new Promise((resolve) => {
     const key = `summary_${btoa(url).slice(0, 50)}`;
-    chrome.storage.local.set({ [key]: summaryData }, () => {
+    const cacheEntry = {
+      summaryData: summaryData,
+      timestamp: Date.now(),
+      url: url // Store URL for cache validation
+    };
+    chrome.storage.local.set({ [key]: cacheEntry }, () => {
       resolve();
     });
   });

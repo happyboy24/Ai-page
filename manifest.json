@@ -1,12 +1,22 @@
 {
   "manifest_version": 3,
   "name": "MICON: AI Page Summarizer",
+  "short_name": "MICON",
   "version": "1.0.0",
-  "description": "Summarize the current webpage using AI and surface key insights.",
-  "permissions": ["storage", "activeTab"],
-  "host_permissions": ["http://*/*", "https://*/*", "https://api.openai.com/*", "https://generativelanguage.googleapis.com/*"],
+  "description": "Summarize any webpage with AI-powered insights. Fast, secure, and privacy-first.",
+  "minimum_chrome_version": "120",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
   "background": {
-    "service_worker": "src/background/background.js"
+    "service_worker": "src/background/background.js",
+    "type": "module"
   },
   "icons": {
     "16": "assets/icons/icon16.png",
@@ -20,12 +30,22 @@
       "128": "assets/icons/icon128.png"
     },
     "default_popup": "src/popup/popup.html",
-    "default_title": "MICON: AI Page Summarizer"
+    "default_title": "MICON: Summarize this page"
   },
   "content_scripts": [
     {
-      "matches": ["http://*/*", "https://*/*"],
-      "js": ["src/content/content.js"]
+      "matches": [
+        "https://*/*",
+        "http://*/*"
+      ],
+      "js": ["src/content/content.js"],
+      "run_at": "document_end",
+      "all_frames": false
     }
-  ]
+  ],
+  "options_page": "src/options/options.html",
+  "options_ui": {
+    "page": "src/options/options.html",
+    "open_in_tab": true
+  }
 }

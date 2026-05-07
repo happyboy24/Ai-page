@@ -81,12 +81,12 @@ document.addEventListener('DOMContentLoaded', async () => {
         });
       });
 
-      if (summaryResponse.error) {
-        throw new Error(summaryResponse.error);
+      if (!summaryResponse.success) {
+        throw new Error(summaryResponse.error || "Failed to generate summary.");
       }
 
       // 4. Render results
-      renderResults(summaryResponse.data);
+      renderResults(summaryResponse.data, summaryResponse.cached, summaryResponse.cachedAt);
 
     } catch (error) {
       elements.errorMsg.textContent = error.message || "An unexpected error occurred.";
@@ -96,8 +96,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  function renderResults(data) {
+  function renderResults(data, isCached = false, cachedAt = null) {
     elements.result.readTime.textContent = data.readingTime || "Unknown reading time";
+    if (isCached) {
+      elements.result.readTime.textContent += ` (cached on ${cachedAt || "unknown date"})`;
+    }
     elements.result.summary.textContent = data.summary;
     
     // Render key insights
